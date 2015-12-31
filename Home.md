@@ -9,7 +9,7 @@ There are 2 key components to the API Client Framework:
 
 Because service discovery typically involves a network call, both of the above steps are executed within the confines of a Hystrix Command and Spring Retry. A typical remote service call can be summed up as follows:
 
-![API Client Framework Remote Command Overview](https://raw.githubusercontent.com/wiki/HomeAdvisor/ha-api-client/images/api-client-framework-overview.png)
+![API Client Framework Remote Command Overview](https://raw.githubusercontent.com/wiki/HomeAdvisor/robusto/images/api-client-framework-overview.png)
 
 The remote service call can be any remote network call you want. At HomeAdvisor this is typically an HTTP call using Spring Web Client.
 
