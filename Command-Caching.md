@@ -31,8 +31,8 @@ HomeAdvisor also provides two implementations that you may find useful.
 
 ### Guava Cache
 
-The ha-api-client-guava library adds an extension of CommandCache that uses a GuavaCache as the backing mechanism. This is suitable for most use cases and allows you to configure both cache size and expiration to avoid growing the cache too large.
+The robusto-guava library adds an extension of CommandCache that uses a GuavaCache as the backing mechanism. This is suitable for most use cases and allows you to configure both cache size and expiration to avoid growing the cache too large.
 
 ### Coherence Cache
 
-At HomeAdvisor, we use Oracle's distributed caching product Coherence to store data and avoid database calls. In some cases, it's useful for our clients to tap directly into these caches instead of making a remote service call, so we also provide the ha-api-client-coherence library to facilitate using Coherence caches.
+At HomeAdvisor, we use Oracle's distributed caching product Coherence to store data and avoid database calls. In some cases, it's useful for our clients to tap directly into these caches instead of making a remote service call, so we also provide the robusto-coherence library to facilitate using Coherence caches.
