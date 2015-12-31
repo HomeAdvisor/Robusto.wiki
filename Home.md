@@ -1,5 +1,5 @@
-# API Client Framework
-The API Client Framework is Java library for building fault tolerant and robust client libraries with automatic retries. It is based on the [Netflix Hystrix](https://github.com/Netflix/Hystrix) and [Spring Retry](http://docs.spring.io/spring-batch/reference/html/retry.html) projects. The API Client Framework allows you to use any HTTP client library you want, is highly configurable, and comes with a number of add-ons for health checks, response caching, and more.
+# Robust API Client Framework
+The API Client Framework is Java library for building fault tolerant and robust client libraries with automatic retries. The name _robusto_ is derived from a particularly strong and resilient family of coffee beans, paying homage to both the Java language in which it is written, and to it's primary goal of helping to build robust API clients across a variety of applications. It is based on the [Netflix Hystrix](https://github.com/Netflix/Hystrix) and [Spring Retry](http://docs.spring.io/spring-batch/reference/html/retry.html) projects. The API Client Framework allows you to use any HTTP client library you want, is highly configurable, and comes with a number of add-ons for health checks, response caching, and more.
 
 ## How It Works
 There are 2 key components to the API Client Framework:
