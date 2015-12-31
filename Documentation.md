@@ -11,11 +11,11 @@ This is the core building block for executing remote commands. It extends **Hyst
 3. Call your custom **UriProvider** and **RemoteServiceCallback**.
 4. Put result in command cache before returning to client (if applicable).
 
-This class provides a fluent Builder class to easily build commands, and you'll see that many of the concrete client implementations (like SpringRestClient in ha-api-client-spring) provide helper methods for creating new **ApiCommand** instances while hiding most of the boiler plate setup.
+This class provides a fluent Builder class to easily build commands, and you'll see that many of the concrete client implementations (like SpringRestClient in robusto-spring) provide helper methods for creating new **ApiCommand** instances while hiding most of the boiler plate setup.
 
 ## UriProvider
 
-This interface provides a mechanism for discovering remote services using any lookup strategy you like. At HomeAdvisor, we use [Apache Curator](http://curator.apache.org/curator-x-discovery/index.html) for our service registration and discovery, so we use the **CuratorUriProvider** in ha-api-client-curator, but the core library also includes a **ConstantUriProvider** implementation that simply uses the same URI for all remote service calls. This is useful if you want to point your client at a load balanced IP/address that never changes.
+This interface provides a mechanism for discovering remote services using any lookup strategy you like. At HomeAdvisor, we use [Apache Curator](http://curator.apache.org/curator-x-discovery/index.html) for our service registration and discovery, so we use the **CuratorUriProvider** in robusto-curator, but the core library also includes a **ConstantUriProvider** implementation that simply uses the same URI for all remote service calls. This is useful if you want to point your client at a load balanced IP/address that never changes.
 
 The single method of this interface takes a **RemoteServiceCallback**, to which it should pass in an appropriate URL after doing any service discovery or lookup:
 
@@ -37,7 +37,7 @@ This interface has a single method, which is invoked by the **UriProvider** afte
 
 ## AbstractApiClient
 
-This abstract class can be used as a starting point for builder API clients. It is not required to build and execute **ApiCommand**s, but is intended to tie together some of the concepts available in the framework such as command caching and configuration. The **SpringRestClient** is extension of this class available in ha-api-client-spring, and it uses Spring Web Client to execute HTTP calls. It also provides several helper commands for quickly building **ApiCommand**s.
+This abstract class can be used as a starting point for builder API clients. It is not required to build and execute **ApiCommand**s, but is intended to tie together some of the concepts available in the framework such as command caching and configuration. The **SpringRestClient** is extension of this class available in robusto-spring, and it uses Spring Web Client to execute HTTP calls. It also provides several helper commands for quickly building **ApiCommand**s.
 
 ## ClientConfiguration
 
