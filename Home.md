@@ -1,11 +1,14 @@
 # Robust API Client Framework
-The API Client Framework is Java library for building fault tolerant and robust client libraries with automatic retries. The name _robusto_ is derived from a particularly strong and resilient family of coffee beans, paying homage to both the Java language in which it is written, and to it's primary goal of helping to build robust API clients across a variety of applications. It is based on the [Netflix Hystrix](https://github.com/Netflix/Hystrix) and [Spring Retry](http://docs.spring.io/spring-batch/reference/html/retry.html) projects. The API Client Framework allows you to use any HTTP client library you want, is highly configurable, and comes with a number of add-ons for health checks, response caching, and more.
+The API Client Framework is Java library for building fault tolerant and robust client libraries with automatic retries. The name _robusto_ is derived from a particularly strong and resilient family of coffee beans, paying homage to both the Java language in which it is written, and to it's primary goal of helping to build robust API clients across a variety of applications. It is based on the [Netflix Hystrix](https://github.com/Netflix/Hystrix) and [Spring Retry](http://docs.spring.io/spring-batch/reference/html/retry.html) projects. The API Client Framework allows you to use any client library you want, is highly configurable, and comes with a number of add-ons for health checks, response caching, and more.
+
+## Purpose
+The robusto framework is intended for use with any HTTP client library, or even other protocols. Basically any remote command that may fail and is a good candidate for retrying can be executed within the confines of the framework. At HomeAdvisor we use this primarily for HTTP based API calls, but other protocols using any library could easily be used.
 
 ## How It Works
-There are 2 key components to the API Client Framework:
+There are 2 key steps when executing a remote command in the API Client Framework:
 
-1. Remote Service Lookup/Discovery - Finding a remote service using any mechanism you want such as [Eureka](https://github.com/Netflix/eureka) or [Curator](http://curator.apache.org/).
-2. Remote Service Call - Executing a remote call, such as HTTP, using a service from step 1.
+1. Remote Service Lookup/Discovery - Finding a remote service/host using any mechanism you want such as [Eureka](https://github.com/Netflix/eureka) or [Curator](http://curator.apache.org/).
+2. Remote Service Call - Executing a remote call, such as HTTP, using a service/host from step 1.
 
 Because service discovery typically involves a network call, both of the above steps are executed within the confines of a Hystrix Command and Spring Retry. A typical remote service call can be summed up as follows:
 
