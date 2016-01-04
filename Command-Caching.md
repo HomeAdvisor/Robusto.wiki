@@ -9,6 +9,10 @@ This is the main mechanism you use if you wish to perform command caching. When 
 1. Prior to executing _UriProvider.execute()_, it looks for the provided key in the provided **CommandCache**. If the cache returns a result, that result is passed back to the client without ever invoking the **UriProvider** or **RemoteServiceCallback**. 
 2. After the remote service call returns a value, it puts the result into the provided **CommandCache** using the provided key.
 
+The following chart summarizes the execution flow with command caching:
+
+![API Client Framework Overview with Command Caching](https://raw.githubusercontent.com/wiki/HomeAdvisor/robusto/images/api-client-framework-overview-with-caching.png)
+
 ## Manipulating Cache Behavior
 
 The **CommandCache** object provides two ways to override caching behavior:
