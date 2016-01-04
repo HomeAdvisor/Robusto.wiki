@@ -13,6 +13,17 @@ The following chart summarizes the execution flow with command caching:
 
 ![API Client Framework Overview with Command Caching](https://raw.githubusercontent.com/wiki/HomeAdvisor/robusto/images/api-client-framework-overview-with-caching.png)
 
+## CommandCacheFactory
+
+This is an interface for specifying how to build a command cache. It has a single method you need to implement:
+
+    public interface CommandCacheFactory<T extends CommandCache>
+    {
+        T create(String name, Map<String, Object> config);
+    }
+
+Your implementation should return an instance of your specific CommandCache. The config map that is passed in is a simple key/value map pulled from the configuration object.
+
 ## Manipulating Cache Behavior
 
 The **CommandCache** object provides two ways to override caching behavior:
