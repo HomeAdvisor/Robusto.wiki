@@ -10,8 +10,8 @@ This example shows a simple client that makes a POST call to a remote service us
         public String createEntity(SomeDto body)
         {
             ApiCommand<String> command = restCommand(
-                new ConstantUriProvider("https://api.google.com/v1/someservice"),
-                new SpringInstanceCallback()
+                new ConstantUriProvider<String>("https://api.google.com/v1/someservice"),
+                new SpringInstanceCallback<String>()
                 {
                     @Override
                     public String runWithUrl(String url)
