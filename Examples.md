@@ -62,3 +62,30 @@ Note that _SpringRestClient_ sets up some _RestTemplate_s to use for HTTP calls.
             return command.execute();
         }
     }
+
+## Static URL w/ Spring Rest and Lambdas
+
+This is the same example as above, but is simplifies the setting of command name and looking up of any customized RestTemplate by using functional interfaces. It uses _SpringRestClient.restTemplateCommand()_, which greatly simplifies building _ApiCommand_s.
+
+    public class MyClient extends SpringRestClient
+    {
+        public String postGoogleV1Service(SomeDto body)
+        {
+            ApiCommand<String> command = restTemplateCommand(
+                new ConstantUriProvider<String>("https://api.google.com/v1/someservice"),
+                (cmdCtx, restTemplate, url) ->
+                {
+                    return restTemplate.postForObject(
+                            UriComponentsBuilder
+                                .fromUriString(url)
+                                .pathSegment("new").pathSegment("resource")
+                                .build()
+                                .toUriString(),
+                            body,
+                            String.class
+                }
+            ).build();
+            
+            return command.execute();
+        }
+    }
