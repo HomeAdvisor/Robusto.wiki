@@ -44,3 +44,17 @@ This abstract class can be used as a starting point for builder API clients. It 
 This class provides a basic set of configuration options that are pertinent to every client, though your own clients can certainly ignore what they don't need from here. It provides reasonable defaults for Hystrix and Spring Retry, as well as some generic connect and read timeout values and settings for command caching.
 
 Extensions of **AbstractApiClient** can and should create extensions of this class that provide both new configuration values that are specific to their needs, as well as different ways to obtain configuration values. For example, at HomeAdvisor, we have a custom extension of this class that obtains configuration from the application environment. But you could also extend this class to get configuration from external sources such as [Spring Cloud](http://cloud.spring.io/spring-cloud-config/) or [Netflix Archaius](https://github.com/Netflix/archaius)
+
+## CommandContext
+
+This interface is intended to provide a way to pass information between your clients (which are likely executing on one thread pool) and the _ApiCommand_s, which execute on the Hystrix thread pool. There are currently two key methods you can utilize from this class:
+
+    String getCommandName();
+    Object getCommandAttribute(String key);
+    void setCommandAttribute(String key, Object val);
+
+The first is a command name, which is used to name Hystrix command and thread pools, and is also used in _SpringRestClient_ and _SpringClientConfiguration_ to lookup properties per command. For example, if you have a client that makes 2 remote calls, the first command might be named **ValidatePassword** and the second might be called **ResetPassword**. Using these names, you can configure different connect and request timeouts in _SpringRestClient_, or different Hystrix thread pool properties, for example. This command will also appear in log messages and the Hystrix metrics stream if you choose to use it.
+
+One other note on command name. The _SpringRestClient_ introduces a method named _buildCommandGroupName_ that you can override to use your own convention. The default behavior is to derive the command name from the Java method name by simply capitalizing the first character. For example, _validatePassword_ would become _ValidatePassword_. 
+
+The other part of the _CommandContext_ interface is command attributes. This is essentially a key/value map that lets you pass arbitrary data to commands. For example, at HomeAdvisor we use it to pass correlation IDs into _ApiCommand_s to track multiple hop API calls between microservices.
